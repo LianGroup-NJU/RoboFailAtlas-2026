@@ -20,6 +20,8 @@
 .progress-replay h4 { margin:0 0 12px; text-align:center; font-size:1.1rem; font-weight:600; }
 .progress-replay video { display:block; width:100%; height:auto; background:#fff; border:1px solid #e5e5e5; border-radius:3px; }
 .progress-replay figcaption { margin-top:10px; }
+.cup-replay { max-width:600px; margin-inline:auto; }
+.cup-replay video { aspect-ratio:4/3; }
 .replay-links { display:flex; flex-wrap:wrap; gap:18px; justify-content:center; margin:12px 0; font-size:.9rem; }
 @media (prefers-reduced-motion:reduce) { .method-highlight { transition:none; } }
 

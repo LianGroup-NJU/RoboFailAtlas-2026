@@ -28,9 +28,11 @@
     if (!current) return;
     const frame = typeof override === 'number' ? override : Math.min(current.frame_count - 1, Math.floor(video.currentTime * current.fps + 0.001));
     $('frame-display').textContent=`Frame ${frame}`; $('frame-slider').value=String(frame);
-    const segment = current.segments.find(s=>frame>=s.start_frame && (frame<s.end_frame || frame===current.frame_count-1 && frame===s.end_frame));
-    $('current-action').textContent=segment ? `${segment.atom_code.replace('ATOM.','')} (${segment.arm})` : 'Unannotated interval';
-    document.querySelectorAll('#action-timeline button').forEach(b=>b.classList.toggle('active', Boolean(segment && b.dataset.segment===segment.id)));
+    const segments = current.segments.filter(s => frame >= s.start_frame
+      && (frame < s.end_frame || (frame === current.frame_count - 1 && frame === s.end_frame)));
+    $('current-action').textContent = segments.map(s => `${s.atom_code.replace('ATOM.','')} (${s.arm})`).join(' · ') || 'Unannotated interval';
+    const activeIds = new Set(segments.map(s => s.id));
+    document.querySelectorAll('#action-timeline button').forEach(b => b.classList.toggle('active', activeIds.has(b.dataset.segment)));
   }
   function choose(id) {
     current = all.find(c=>c.id===id); if (!current) return;
@@ -50,13 +52,18 @@
     $('terminal-label').textContent=`T = ${current.terminal_success}`;
     $('event-meta').textContent=`Event f${current.event.start_frame}–f${current.event.end_frame} · checkpoint f${current.event.checkpoint_frame ?? 'unknown'}`;
     $('frame-slider').max=String(current.frame_count-1); $('frame-total').textContent=`/ ${current.frame_count-1}`;
-    $('action-timeline').replaceChildren();
+    const timeline = $('action-timeline');
+    const arms = [...new Set(current.segments.map(s => s.arm))].sort();
+    timeline.replaceChildren();
+    timeline.style.height = `${28 * Math.max(1, arms.length)}px`;
     current.segments.forEach(s=>{
       const b=document.createElement('button');b.type='button';b.dataset.segment=s.id;
+      b.style.top = `${28 * arms.indexOf(s.arm)}px`;
+      b.style.height = '28px';
       const width=100*(s.end_frame-s.start_frame)/Math.max(1,current.frame_count-1);
       b.style.left=`${100*s.start_frame/Math.max(1,current.frame_count-1)}%`;b.style.width=`${width}%`;
       b.title=`${s.atom_code} (${s.arm}), frames ${s.start_frame}–${s.end_frame}`; b.setAttribute('aria-label',`Seek to ${b.title}`);
-      b.textContent=width>8?s.atom_code.replace('ATOM.',''):'';b.addEventListener('click',()=>seek(s.start_frame));$('action-timeline').append(b);
+      b.textContent=width>8?s.atom_code.replace('ATOM.',''):'';b.addEventListener('click',()=>seek(s.start_frame));timeline.append(b);
     });
     $('stage-grid').replaceChildren();
     current.frames.forEach(f=>{
@@ -83,7 +90,15 @@
   video.addEventListener('error',()=>{const e=$('demo-error');e.hidden=false;e.textContent='The selected video could not be loaded. The keyframes and JSON remain available.';});
   video.addEventListener('loadeddata',()=>{$('demo-error').hidden=true;});
   $('download-json').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(current,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`${current.id}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
-  if (all.length) {current=all.find(c=>c.id==='recovery_states__attempted_not_recovered__02');filter('all');} else {$('demo-error').hidden=false;$('demo-error').textContent='Example data is unavailable.';}
+  if (all.length) {
+    const caseId = new URLSearchParams(location.search).get('case');
+    const linkedCase = all.find(c => c.id === caseId);
+    current = linkedCase || all.find(c => c.id === 'recovery_states__attempted_not_recovered__02');
+    filter(linkedCase?.category || 'all');
+  } else {
+    $('demo-error').hidden=false;
+    $('demo-error').textContent='Example data is unavailable.';
+  }
   fetch('release.json').then(r=>r.json()).then(config=>{
     document.querySelectorAll('[data-resource]').forEach(a=>{const value=config[a.dataset.resource];if(value&&/^https:\/\//.test(value)){a.href=value;a.removeAttribute('aria-disabled');const note=a.querySelector('small');if(note)note.textContent='View resource';}});
     if(config.authors?.length) $('authors').textContent=config.authors.join(' · ');

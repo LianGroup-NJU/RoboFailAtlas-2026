@@ -9,10 +9,10 @@
   <title>RoboFailAtlas: Structured Reward Learning from Diverse Robot Failures</title>
   <link rel="icon" href="assets/favicon.svg?v=20261119-r7" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="academic.css?v=20261128-real-world">
-  <script src="assets/cases.js" defer></script>
+  <link rel="stylesheet" href="academic.css?v=20261130-cup">
+  <script src="assets/cases.js?v=20261130-cup" defer></script>
   <script src="media.js?v=20261119-r7" defer></script>
-  <script src="app.js?v=20261119-r7" defer></script>
+  <script src="app.js?v=20261130-cup" defer></script>
   <script src="page.js?v=20261119-r7" defer></script>
   <script src="motion.js?v=20261119-r7" defer></script>
 </head>
@@ -37,8 +37,8 @@
     <section class="section video-section" id="video">
       <div class="container container-medium">
         <details class="video-collapse" open><summary class="video-label">Video Summary</summary>
-          <video id="overview-video" class="media-video overview-video" controls playsinline preload="none" poster="assets/video-poster.jpg?v=20261119-r7" data-media-src="assets/robofailatlas-overview.mp4?v=20261119-r7"></video>
-          <div class="video-links"><a href="assets/robofailatlas-overview.mp4?v=20261119-r7" download>Download video</a><a href="assets/overview-en.vtt?v=20261119-r7" download>English captions</a></div>
+          <video id="overview-video" class="media-video overview-video" controls playsinline preload="none" poster="assets/video-poster.jpg?v=20261119-r7" data-media-src="assets/robofailatlas-overview.mp4?v=20261130-cup"></video>
+          <div class="video-links"><a href="assets/robofailatlas-overview.mp4?v=20261130-cup" download>Download video</a><a href="assets/overview-en.vtt?v=20261130-cup" download>English captions</a></div>
         </details>
       </div>
     </section>
@@ -84,7 +84,16 @@
       </table></div>
       <p class="structured-metrics-note">All four scores are Micro-F1. Recovery predictions with maximum class probability below 0.5 are treated as abstentions, following the main paper.</p>
       <figure class="figure-full "><img src="assets/progress-prediction.png?v=20261119-r4" loading="lazy" alt="Manuscript examples comparing reference progress, Joint RM, DenseReward, and RoboReward"><figcaption>Qualitative progress prediction for success, grip loss, failure and recovery, and wrong-object manipulation.</figcaption></figure>
-      <h4 class="centered">Synchronized Progress Replays</h4><p>Watch the recorded trajectory alongside the paper's reference annotation and model predictions. The cursor follows the original frame; each curve reveals its 16 saved samples. Lines connect neighboring scored points, and displayed scores hold the most recent sample.</p><figure class="progress-replay"><h4>Lift the pot — Grip loss</h4><video id="scored-lift_pot" controls muted playsinline preload="none" poster="assets/scored-lift_pot-poster.jpg?v=20261119-r7" data-media-src="assets/scored-lift_pot-replay.mp4?v=20261119-r7" aria-label="Lift the pot, synchronized robot video and progress scores"></video><div class="video-controls" data-player="scored-lift_pot"><label for="scored-lift_pot-seek">Seek replay</label><input id="scored-lift_pot-seek" class="media-seek" type="range" min="0" max="16" step="0.05" value="0" disabled aria-label="Seek lift the pot replay"><output class="media-time" for="scored-lift_pot-seek">00:00 / 00:16</output></div><figcaption>401 original frames · 0.84× encoded playback speed · Trajectory label T = 0. Precomputed replay of the paper example.</figcaption></figure><figure class="progress-replay"><h4>Open the microwave — Recovered</h4><video id="scored-open_microwave" controls muted playsinline preload="none" poster="assets/scored-open_microwave-poster.jpg?v=20261119-r7" data-media-src="assets/scored-open_microwave-replay.mp4?v=20261119-r7" aria-label="Open the microwave, synchronized robot video and progress scores"></video><div class="video-controls" data-player="scored-open_microwave"><label for="scored-open_microwave-seek">Seek replay</label><input id="scored-open_microwave-seek" class="media-seek" type="range" min="0" max="24" step="0.05" value="0" disabled aria-label="Seek open the microwave replay"><output class="media-time" for="scored-open_microwave-seek">00:00 / 00:24</output></div><figcaption>923 original frames · 1.28× encoded playback speed · Trajectory label T = 1. Precomputed replay of the paper example.</figcaption></figure><div class="replay-links"><a href="assets/progress-replays.csv" download>Download score samples (CSV)</a><a href="assets/progress-replays.json" download>Replay data and provenance (JSON)</a></div>
+      <h4 class="centered">Trajectory Replays</h4>
+      <p>In the pot replay, the cursor follows the original video frame. Each curve connects 16 scores from Figure 4 and displays the most recent sampled value.</p>
+      <figure class="progress-replay"><h4>Lift the pot — Grip loss</h4><video id="scored-lift_pot" controls muted playsinline preload="none" poster="assets/scored-lift_pot-poster.jpg?v=20261119-r7" data-media-src="assets/scored-lift_pot-replay.mp4?v=20261119-r7" aria-label="Lift the pot, synchronized robot video and progress scores"></video><div class="video-controls" data-player="scored-lift_pot"><label for="scored-lift_pot-seek">Seek replay</label><input id="scored-lift_pot-seek" class="media-seek" type="range" min="0" max="16" step="0.05" value="0" disabled aria-label="Seek lift the pot replay"><output class="media-time" for="scored-lift_pot-seek">00:00 / 00:16</output></div><figcaption>401 original frames · 0.84× encoded playback speed · Trajectory label T = 0. Precomputed replay of the paper example.</figcaption></figure>
+      <div class="replay-links"><a href="assets/progress-replays.csv" download>Figure 4 score samples (CSV)</a><a href="assets/progress-replays.json" download>Figure 4 replay sources (JSON)</a></div>
+      <figure class="progress-replay cup-replay" id="cup-recovery">
+        <h4>Place the empty cup — Successful recovery</h4>
+        <video id="cup-recovery-video" controls muted playsinline preload="none" width="320" height="240" poster="assets/place-empty-cup-poster.jpg" data-media-src="assets/place-empty-cup-recovery.mp4" aria-label="A cup tips over. The other gripper picks it up and places it upright on the coaster."></video>
+        <figcaption>At frame 89 the cup is on its side. The other gripper begins to re-grasp it at frame 112 and returns it upright to the coaster by frame 143. Full trajectory at 0.5× speed · Terminal success (T = 1).</figcaption>
+        <div class="replay-links"><a href="?case=recovery_states__recovered__01#case-explorer">Inspect the annotated frames</a></div>
+      </figure>
       <h3 id="results">Policy Optimization with Structured Rewards</h3>
       <p>All variants start from the same task-specific SFT policy and are evaluated on the same 100 scenes per task. Structured rewards achieve <strong>50.6% average success</strong>, versus 40.8% for environment rewards and 40.0% for task-only rewards.</p>
       <figure class="figure-full "><img src="assets/ppo-results.png?v=20261119-r4" loading="lazy" alt="PPO policy success rates from the manuscript"><figcaption>Task-wise and average PPO success rates on five RoboTwin tasks. Values are percentages.</figcaption></figure>
@@ -110,12 +119,12 @@
     </div></section>
     <section class="section" id="demo"><div class="container container-medium">
       <h2>Interactive Demo</h2>
-      <p>Explore 30 curated examples from 18 recorded rollouts. Inspect the associated failure type, unmet condition, recovery state, action segments, and frame-indexed evidence.</p>
+      <p>Explore 30 curated examples from 19 recorded rollouts. Inspect the associated failure type, unmet condition, recovery state, action segments, and frame-indexed evidence.</p>
       <figure class="featured-example">
         <video id="hero-video" class="media-video" controls muted playsinline preload="none" poster="assets/hero-poster.jpg?v=20261119-r7" data-media-src="assets/hero-bottle-release.mp4?v=20261119-r7" aria-label="A bottle is released at an unstable angle and falls onto its side"></video>
         <figcaption>Featured example: the bottle falls onto its side after release, leaving the required upright orientation unmet. Original frames 24–200 at 0.75× encoded playback speed; trajectory label T = 0.</figcaption>
       </figure>
-      <div class="filter-bar" role="group" aria-label="Example category"><button class="filter active" data-category="all" aria-pressed="true">All examples</button><button class="filter" data-category="failure_types" aria-pressed="false">Failure types</button><button class="filter" data-category="failure_results" aria-pressed="false">Unmet outcomes</button><button class="filter" data-category="recovery_states" aria-pressed="false">Recovery states</button></div>
+      <div id="case-explorer" class="filter-bar" role="group" aria-label="Example category"><button class="filter active" data-category="all" aria-pressed="true">All examples</button><button class="filter" data-category="failure_types" aria-pressed="false">Failure types</button><button class="filter" data-category="failure_results" aria-pressed="false">Unmet outcomes</button><button class="filter" data-category="recovery_states" aria-pressed="false">Recovery states</button></div>
       <div class="case-picker"><div class="select-wrap"><label for="case-select">Choose an example</label><select id="case-select"></select></div><div class="picker-controls"><button id="previous-case" class="square-button" aria-label="Previous example">Previous</button><span id="case-position" class="mono"></span><button id="next-case" class="square-button" aria-label="Next example">Next</button></div></div>
       <div class="explorer">
         <div class="player-column">

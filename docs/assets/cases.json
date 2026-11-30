@@ -4152,43 +4152,43 @@
   },
   {
     "id": "recovery_states__recovered__01",
-    "title": "Handle slip followed by successful opening",
-    "task": "open_microwave",
-    "case_id": "open_microwave/seed_1000000160",
+    "title": "A tipped cup is re-grasped and returned to its coaster",
+    "task": "place_empty_cup",
+    "case_id": "place_empty_cup/seed_1000000511",
     "category": "recovery_states",
     "group": "Recovered",
-    "instruction": "Pull open the door of the countertop microwave using the left arm.",
-    "video": "assets/open_microwave__seed_1000000160.mp4",
+    "instruction": "Direct the rounded base blue cup to the light gray round grainy coaster and let it rest.",
+    "video": "assets/place_empty_cup__seed_1000000511.mp4",
     "fps": 30.0,
-    "frame_count": 1076,
+    "frame_count": 144,
     "frames": [
       {
+        "frame": 89,
+        "caption": "Cup tips over",
+        "image": "assets/case-24-stage-0.png?v=20261130-cup"
+      },
+      {
+        "frame": 112,
+        "caption": "Other gripper re-grasps",
+        "image": "assets/case-24-stage-1.png?v=20261130-cup"
+      },
+      {
         "frame": 143,
-        "caption": "Failure",
-        "image": "assets/case-24-stage-0.png"
-      },
-      {
-        "frame": 893,
-        "caption": "Corrective attempt",
-        "image": "assets/case-24-stage-1.png"
-      },
-      {
-        "frame": 1075,
-        "caption": "Recovered",
-        "image": "assets/case-24-stage-2.png"
+        "caption": "Upright on the coaster",
+        "image": "assets/case-24-stage-2.png?v=20261130-cup"
       }
     ],
     "type_labels": [
       {
-        "code": "FAIL.B04",
-        "name": "Grasp slip / loss",
+        "code": "FAIL.B08",
+        "name": "Placement orientation error",
         "status": "candidate"
       }
     ],
     "outcome_labels": [
       {
-        "code": "FAIL.C11",
-        "name": "Grasp unmet",
+        "code": "FAIL.C03",
+        "name": "Support unmet",
         "status": "candidate"
       }
     ],
@@ -4198,16 +4198,16 @@
     "taxonomy_revision": 23,
     "event": {
       "id": "failure_001",
-      "start_frame": 104,
-      "end_frame": 143,
-      "checkpoint_frame": 139,
-      "evidence": "左夹爪在拉门过程中（门开度曾达0.135），于第104至139帧把手脱离夹爪，夹爪完全闭合（指间距为0），门回弹至0.066，拉门动作中断。",
+      "start_frame": 60,
+      "end_frame": 89,
+      "checkpoint_frame": 89,
+      "evidence": "左臂在f60-f63以倾斜姿态将杯子放置在杯垫上并释放（f63-f71），圆底杯底未平稳落座，随后向侧方倾倒并滚落至桌面（f76-f89），导致放置姿态与承接面不匹配及局部支撑关系未达成。",
       "recovery_assessment": {
         "frames": [
-          139,
-          865,
-          932,
-          1075
+          89,
+          112,
+          136,
+          143
         ],
         "status": "recovered"
       }
@@ -4216,47 +4216,83 @@
       {
         "arm": "left",
         "atom_code": "ATOM.Reach",
-        "end_frame": 21,
+        "end_frame": 37,
         "id": "semantic_001",
         "module_code": "MOD.ACQUIRE",
         "semantic_status": "single",
-        "start_frame": 0
+        "start_frame": 19
       },
       {
         "arm": "left",
         "atom_code": "ATOM.Grasp",
-        "end_frame": 34,
+        "end_frame": 45,
         "id": "semantic_002",
         "module_code": "MOD.ACQUIRE",
         "semantic_status": "single",
-        "start_frame": 21
+        "start_frame": 37
       },
       {
         "arm": "left",
-        "atom_code": "ATOM.Open",
-        "end_frame": 139,
+        "atom_code": "ATOM.Carry",
+        "end_frame": 63,
         "id": "semantic_003",
-        "module_code": "MOD.ARTICULATION",
+        "module_code": "MOD.TRANSPORT",
         "semantic_status": "single",
-        "start_frame": 34
+        "start_frame": 45
       },
       {
         "arm": "left",
-        "atom_code": "ATOM.Reach",
-        "end_frame": 894,
+        "atom_code": "ATOM.Release",
+        "end_frame": 71,
         "id": "semantic_004",
+        "module_code": "MOD.RELEASE",
+        "semantic_status": "single",
+        "start_frame": 63
+      },
+      {
+        "arm": "left",
+        "atom_code": "ATOM.ReturnToHome",
+        "end_frame": 113,
+        "id": "semantic_005",
+        "module_code": "MOD.CONTROL_RECOVERY",
+        "semantic_status": "single",
+        "start_frame": 71
+      },
+      {
+        "arm": "right",
+        "atom_code": "ATOM.Reach",
+        "end_frame": 112,
+        "id": "semantic_006",
         "module_code": "MOD.ACQUIRE",
         "semantic_status": "single",
-        "start_frame": 865
+        "start_frame": 73
       },
       {
-        "arm": "left",
-        "atom_code": "ATOM.Open",
-        "end_frame": 1075,
-        "id": "semantic_005",
-        "module_code": "MOD.ARTICULATION",
+        "arm": "right",
+        "atom_code": "ATOM.Grasp",
+        "end_frame": 124,
+        "id": "semantic_007",
+        "module_code": "MOD.ACQUIRE",
         "semantic_status": "single",
-        "start_frame": 894
+        "start_frame": 112
+      },
+      {
+        "arm": "right",
+        "atom_code": "ATOM.Carry",
+        "end_frame": 137,
+        "id": "semantic_008",
+        "module_code": "MOD.TRANSPORT",
+        "semantic_status": "single",
+        "start_frame": 124
+      },
+      {
+        "arm": "right",
+        "atom_code": "ATOM.Release",
+        "end_frame": 143,
+        "id": "semantic_009",
+        "module_code": "MOD.RELEASE",
+        "semantic_status": "single",
+        "start_frame": 137
       }
     ]
   },
