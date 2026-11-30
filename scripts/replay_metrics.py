@@ -10,13 +10,14 @@ def rows(path):
         return [json.loads(line) for line in stream if line.strip()]
 
 def main():
-    parser=argparse.ArgumentParser()
-    parser.add_argument("--fixture",type=Path,default=ROOT/"examples/metric_replay")
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--fixture",type=Path,required=True,
+                        help="Directory with saved samples, predictions, ontology, calibration, and reference metrics.")
     parser.add_argument("--output",type=Path)
     args=parser.parse_args()
-    ref=json.loads((args.fixture/"reference_metrics.json").read_text())
-    calibration=json.loads((args.fixture/"calibration.json").read_text())
-    ontology=json.loads((args.fixture/"ontology.json").read_text())
+    ref=json.loads((args.fixture/"reference_metrics.json").read_text(encoding="utf-8"))
+    calibration=json.loads((args.fixture/"calibration.json").read_text(encoding="utf-8"))
+    ontology=json.loads((args.fixture/"ontology.json").read_text(encoding="utf-8"))
     result=evaluate(rows(args.fixture/"samples.jsonl.gz"),rows(args.fixture/"predictions.jsonl.gz"),ontology,"test",calibration)
     for key in ["samples","A_valid_points","T_terminal_cases"]:
         if result[key]!=ref[key]:raise ValueError("fixture_population_mismatch:"+key)

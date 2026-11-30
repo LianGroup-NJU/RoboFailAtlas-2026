@@ -2,7 +2,7 @@ from pathlib import Path
 import hashlib,json,unittest
 class OntologyTests(unittest.TestCase):
     def load(self):
-        return json.loads((Path(__file__).resolve().parents[1]/"taxonomy/ontology.json").read_text())
+        return json.loads((Path(__file__).resolve().parents[1]/"taxonomy/ontology.json").read_text(encoding="utf-8"))
     def test_dimensions_match_model_heads(self):
         data=self.load()
         self.assertEqual([len(data[k]) for k in ["failure_actions","failure_types","failure_results","recovery"]],[70,36,15,3])
