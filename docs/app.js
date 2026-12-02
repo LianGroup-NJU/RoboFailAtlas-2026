@@ -101,12 +101,6 @@
   }
   fetch('release.json').then(r=>r.json()).then(config=>{
     document.querySelectorAll('[data-resource]').forEach(a=>{const value=config[a.dataset.resource];if(value&&/^https:\/\//.test(value)){a.href=value;a.removeAttribute('aria-disabled');const note=a.querySelector('small');if(note)note.textContent='View resource';}});
-    if (config.authors?.length) {
-      const authors = $('authors');
-      authors.textContent = config.authors.join(' · ');
-      authors.hidden = false;
-    }
-    if(config.affiliations?.length){$('affiliations').hidden=false;$('affiliations').textContent=config.affiliations.join(' · ');}
     if(config.bibtex){$('citation-section').hidden=false;$('bibtex').textContent=config.bibtex;$('copy-citation').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(config.bibtex);$('copy-citation').textContent='Copied';}catch{$('copy-citation').textContent='Select the citation to copy';}});}
   }).catch(()=>{});
 })();

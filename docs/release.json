@@ -1,9 +1,16 @@
 {
   "project_name": "RoboFailAtlas",
   "paper_title": "RoboFailAtlas: Structured Reward Learning from Diverse Robot Failures",
-  "authors": [],
-  "affiliations": [],
-  "paper_url": null,
+  "authors": [
+    "Jiye Zhao", "Kesen Zhao", "Zehui Kong", "Mu Wang",
+    "Fengda Zhang", "Yin Li", "Hanwang Zhang", "Dongze Lian"
+  ],
+  "affiliations": [
+    "Nanjing University",
+    "Nanyang Technological University",
+    "Shanghai Xirang Kaiwu Technology Co., Ltd."
+  ],
+  "paper_url": "https://arxiv.org/abs/2611.41560",
   "code_url": "https://github.com/LianGroup-NJU/RoboFailAtlas-2026",
   "dataset_url": "https://huggingface.co/datasets/LianGroup-NJU/RoboFailAtlas",
   "annotations_url": "https://huggingface.co/datasets/LianGroup-NJU/RoboFailAtlas/tree/main/annotations",
